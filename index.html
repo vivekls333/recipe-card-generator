@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Card Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Recipe Card Generator</h1>
+        <div class="theme-selector">
+            <label for="theme">Theme:</label>
+            <select id="theme" name="theme">
+                <option value="classic">Classic</option>
+                <option value="modern">Modern</option>
+                <option value="rustic">Rustic</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-section" aria-label="Recipe Input Form">
+            <div class="form-container">
+                <form id="recipe-form">
+                    <div class="form-group">
+                        <label for="recipe-name">Recipe Name:</label>
+                        <input type="text" id="recipe-name" name="recipe-name" required>
+                    </div>
+
+                    <div class="time-servings-group">
+                        <div class="form-group">
+                            <label for="prep-time">Prep Time (minutes):</label>
+                            <input type="number" id="prep-time" name="prep-time" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cook-time">Cook Time (minutes):</label>
+                            <input type="number" id="cook-time" name="cook-time" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="servings">Servings:</label>
+                            <input type="number" id="servings" name="servings" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ingredients">Ingredients:</label>
+                        <div id="ingredients-container" class="dynamic-list-container">
+                            <div class="dynamic-item">
+                                <input type="text" class="ingredient-input" placeholder="Enter ingredient">
+                                <button type="button" class="remove-btn" aria-label="Remove ingredient">×</button>
+                            </div>
+                        </div>
+                        <button type="button" id="add-ingredient" class="add-btn">+ Add Ingredient</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instructions">Instructions:</label>
+                        <div id="instructions-container" class="dynamic-list-container">
+                            <div class="dynamic-item">
+                                <textarea class="instruction-input" placeholder="Enter instruction step" rows="2"></textarea>
+                                <button type="button" class="remove-btn" aria-label="Remove instruction">×</button>
+                            </div>
+                        </div>
+                        <button type="button" id="add-instruction" class="add-btn">+ Add Instruction</button>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" id="reset-sample">Reset to Sample</button>
+                        <button type="button" id="print-card">Print Recipe Card</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="preview-section" aria-label="Recipe Card Preview">
+            <article class="recipe-card" id="recipe-card">
+                <header class="recipe-header">
+                    <h2 id="preview-name">Recipe Name</h2>
+                    <div class="recipe-meta">
+                        <div class="time-info">
+                            <span class="prep-time">Prep: <span id="preview-prep">0</span> min</span>
+                            <span class="cook-time">Cook: <span id="preview-cook">0</span> min</span>
+                            <span class="total-time">Total: <span id="preview-total">0</span> min</span>
+                        </div>
+                        <div class="servings-info">
+                            <span>Serves: <span id="preview-servings">0</span></span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="recipe-content">
+                    <div class="ingredients-section">
+                        <h3>Ingredients</h3>
+                        <ul id="preview-ingredients">
+                            <li>No ingredients added yet</li>
+                        </ul>
+                    </div>
+
+                    <div class="instructions-section">
+                        <h3>Instructions</h3>
+                        <ol id="preview-instructions">
+                            <li>No instructions added yet</li>
+                        </ol>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
